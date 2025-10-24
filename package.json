@@ -1,0 +1,19 @@
+{
+  "name": "codyssi",
+  "module": "index.ts",
+  "type": "module",
+  "private": true,
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "prettier": {
+    "singleQuote": true,
+    "printWidth": 120
+  },
+  "dependencies": {
+    "clipboardy": "^5.0.0",
+    "consola": "^3.4.2",
+    "mri": "^1.2.0",
+    "tinyqueue": "^3.0.0"
+  }
+}
