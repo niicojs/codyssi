@@ -13,11 +13,11 @@ const t = timer();
 const [one, two, three] = getRawData().split(/\r?\n\r?\n/);
 
 const grid = one.split(/\r?\n/).map((line) => line.split(' ').map((ch) => +ch));
-function printGrid(g) {
-  for (const row of g) {
-    consola.log(row.map((v) => v.toString().padStart(2, ' ')).join(' '));
-  }
-}
+// function printGrid(g) {
+//   for (const row of g) {
+//     consola.log(row.map((v) => v.toString().padStart(2, ' ')).join(' '));
+//   }
+// }
 
 const instructions = two.split(/\r?\n/);
 function doInstruction(instruction) {
