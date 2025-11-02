@@ -10,32 +10,32 @@ const isReal = process.argv[2] === 'real';
 consola.start('Starting day ' + day, isReal ? '(real)' : '(test)');
 const t = timer();
 
-const lines = getDataLines().map((l) => l.split(' '));
+const path = new Map();
+const lines = getDataLines().map((l) => l.split(' <-> '));
+for (const [from, to] of lines) {
+  if (!path.has(from)) path.set(from, []);
+  path.get(from).push(to);
 
-const parseNum = (str, base) => {
-  let val = 0;
-  for (let i = 0; i < str.length; i++) {
-    val = val * base + '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz!@#$%^'.indexOf(str[i]);
-  }
-  return val;
-};
-
-const convertNumToBase = (num, base) => {
-  let str = '';
-  while (num > 0) {
-    str = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz!@#$%^'[num % base] + str;
-    num = Math.floor(num / base);
-  }
-  return str;
-};
-
-let sum = 0;
-for (const [numStr, base] of lines) {
-  const num = parseNum(numStr, +base);
-  sum += num;
+  if (!path.has(to)) path.set(to, []);
+  path.get(to).push(from);
 }
 
-let answer = convertNumToBase(sum, 65);
+const time = new Map();
+time.set('STT', 0);
+const all = new Set(['STT']);
+let i = 1;
+while (time.size < path.size) {
+  for (const loc of Array.from(all)) {
+    for (const neigh of path.get(loc)) {
+      all.add(neigh);
+      if (!time.has(neigh)) time.set(neigh, i);
+    }
+  }
+  i++;
+}
+
+let answer = time.values().reduce((a, b) => a + b, 0);
+
 consola.success('result', answer);
 consola.success('Done in', t.format());
 clipboard.writeSync(answer?.toString());

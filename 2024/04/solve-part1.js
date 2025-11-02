@@ -10,10 +10,17 @@ const isReal = process.argv[2] === 'real';
 consola.start('Starting day ' + day, isReal ? '(real)' : '(test)');
 const t = timer();
 
+const path = new Map();
 const lines = getDataLines().map((l) => l.split(' <-> '));
-consola.log(lines);
+for (const [from, to] of lines) {
+  if (!path.has(from)) path.set(from, []);
+  path.get(from).push(to);
 
-let answer = 0;
+  if (!path.has(to)) path.set(to, []);
+  path.get(to).push(from);
+}
+
+let answer = path.size;
 
 consola.success('result', answer);
 consola.success('Done in', t.format());
